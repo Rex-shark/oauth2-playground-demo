@@ -1,0 +1,96 @@
+spring:
+  application:
+    name: oauth2-playground
+
+  # ===== 資料庫設定 =====
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/oauth2_db}
+    username: ${DATABASE_USERNAME:root}
+    password: ${DATABASE_PASSWORD:123456}
+    driver-class-name: org.postgresql.Driver
+
+  # ===== JPA / Hibernate =====
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: update  # 開發階段自動建表；生產環境改用 validate
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        jdbc:
+          batch_size: 20
+        order_inserts: true
+        order_updates: true
+        format_sql: false
+
+  # ===== Redis 快取 =====
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      timeout: 2000ms
+
+  # ===== Spring Security OAuth2 =====
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            client-id: ${GOOGLE_CLIENT_ID:changeme}
+            client-secret: ${GOOGLE_CLIENT_SECRET:changeme}
+            scope: openid, profile, email
+            redirect-uri: http://localhost:8080/login/oauth2/code/google
+          line:
+            client-id: ${LINE_CLIENT_ID:changeme}
+            client-secret: ${LINE_CLIENT_SECRET:changeme}
+            redirect-uri: http://localhost:8080/login/oauth2/code/line
+            scope: openid, profile, email
+            client-authentication-method: client_secret_post
+            authorization-grant-type: authorization_code
+        provider:
+          line:
+            authorization-uri: https://access.line.me/oauth2/v2.1/authorize
+            token-uri: https://api.line.me/oauth2/v2.1/token
+            user-info-uri: https://api.line.me/v2/profile
+            user-name-attribute: userId
+
+  # ===== MVC 設定 =====
+  mvc:
+    throw-exception-if-no-handler-found: true
+    static-path-pattern: /static/**
+
+# ===== 伺服器設定 =====
+server:
+  port: 8080
+  servlet:
+    context-path: /
+
+# ===== 自訂應用程式設定 =====
+app:
+  frontend-url: ${FRONTEND_URL:http://localhost:5173}
+
+# ===== JWT 設定 =====
+jwt:
+  # 開發環境預設值（至少 64 字元）；生產環境請透過環境變數覆蓋
+  secret: ${JWT_SECRET:dev-only-secret-key-please-change-in-production-env-must-be-64-chars-min}
+  expiration: 86400000       # Access Token: 24 小時（毫秒）
+  refresh-expiration: 604800000  # Refresh Token: 7 天（毫秒）
+
+# ===== Actuator 監控 =====
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, info, metrics
+  endpoint:
+    health:
+      show-details: always
+
+# ===== OpenAPI / Swagger =====
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    enabled: true

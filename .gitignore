@@ -1,0 +1,100 @@
+# ===================================================
+# oauth2-playground-demo — 根目錄 .gitignore
+# ===================================================
+
+# ----- 環境變數 & 機密設定（絕對不可上傳！）-----
+.env
+.env.local
+.env.*.local
+*.secret
+secrets/
+
+# ----- IntelliJ IDEA / JetBrains -----
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+# ----- VS Code -----
+.vscode/
+!.vscode/extensions.json
+
+# ----- macOS -----
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# ----- Windows -----
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# ----- Linux -----
+*~
+
+# ----- 編輯器備份 -----
+*.swp
+*.swo
+*.bak
+*.orig
+
+# ----- 日誌檔案 -----
+*.log
+logs/
+
+# ===================================================
+# Backend（Spring Boot / Maven）
+# ===================================================
+
+# Maven 編譯輸出
+backend/target/
+
+# Maven Wrapper JAR（不需要上傳，mvnw 會自動下載）
+backend/.mvn/wrapper/maven-wrapper.jar
+
+# Spring Tool Suite
+backend/.apt_generated
+backend/.classpath
+backend/.factorypath
+backend/.project
+backend/.settings
+backend/.springBeans
+backend/.sts4-cache
+
+# NetBeans
+backend/nbproject/private/
+backend/nbbuild/
+backend/nbdist/
+backend/.nb-gradle/
+backend/build/
+
+# ===================================================
+# Frontend（Vue 3 / Vite / Node.js）
+# ===================================================
+
+# 依賴套件（體積龐大，應由 npm install 重新安裝）
+frontend/node_modules/
+
+# 構建產物
+frontend/dist/
+frontend/dist-ssr/
+
+# Vite 快取
+frontend/.vite/
+
+# npm / yarn / pnpm 錯誤日誌
+frontend/npm-debug.log*
+frontend/yarn-debug.log*
+frontend/yarn-error.log*
+frontend/pnpm-debug.log*
+frontend/lerna-debug.log*
+
+# ===================================================
+# Docker
+# ===================================================
+# 如果有本地測試用的 override 檔案
+docker-compose.override.yml
+

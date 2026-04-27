@@ -1,0 +1,47 @@
+services:
+  # ===== PostgreSQL 16 =====
+  postgres:
+    image: postgres:16-alpine
+    container_name: oauth2-postgres
+    environment:
+      POSTGRES_DB: oauth2_db
+      POSTGRES_USER: ${DATABASE_USERNAME:-postgres}
+      POSTGRES_PASSWORD: ${DATABASE_PASSWORD:-postgres}
+      TZ: Asia/Taipei
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - oauth2-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DATABASE_USERNAME:-postgres} -d oauth2_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ===== Redis 7 =====
+  redis:
+    image: redis:7-alpine
+    container_name: oauth2-redis
+    environment:
+      TZ: Asia/Taipei
+    ports:
+      - "6379:6379"
+    networks:
+      - oauth2-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_data:
+    driver: local
+
+networks:
+  oauth2-network:
+    driver: bridge
