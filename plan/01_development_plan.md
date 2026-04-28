@@ -10,7 +10,7 @@
 - **框架**：Spring Boot 3.5.9（Java 21）+ Maven
 - **資料庫**：PostgreSQL 16
 - **認證**：Spring Security + JWT (JJWT 0.12.6)
-- **快取ㄐ**：Redis
+- **快取**：Redis
 - **ORM**：Spring Data JPA + Hibernate
 - **API 文檔**：Springdoc OpenAPI (Swagger)
 - **驗證**：Spring Validation
